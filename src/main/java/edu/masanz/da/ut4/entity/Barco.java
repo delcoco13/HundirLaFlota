@@ -112,12 +112,14 @@ public class Barco {
 
     @Override
     public String toString() {
-        return this.color + "Barco{" +
-                "fila: \"" + fila + "\"" +
-                ", columna: \"" + columna + "\"" +
-                ", esVertical: \"" + Vertical + "\"" +
-                ", longitud: \"" + longitud + "\"" +
-                ", vidas: \"" + vidas + "\"" +
-                '}' + Util.RESET;
+        return String.format("%s[%d, %d] EN %s MIDE %d Y TIENE %d VIDAS",
+                                color,
+                                fila, columna, Vertical?"VERTICAL":"HORIZONTAL", longitud, vidas,
+                                Util.RESET);
+    }
+
+    static void main(String[] args) {
+        Barco barco = new Barco();
+        System.out.println(barco);
     }
 }
